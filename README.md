@@ -4,7 +4,7 @@ A fast-paced 3D racing game where you compete against AI to collect stars and do
 
 ## 🎮 Play Now
 
-**[Click here to play Star Racer 3D](https://raayancoding.github.io/star-racer3d)**
+**[Play Star Racer 3D](https://raayancoding.github.io/star-racer3d)**
 
 ---
 
@@ -30,32 +30,7 @@ A fast-paced 3D racing game where you compete against AI to collect stars and do
 
 ---
 
-## 🚗 Available Cars
-
-### Category 1: Compact Racers (Small & Light)
-| Car | Speed | Strength | Dashes | Cost |
-|-----|-------|----------|--------|------|
-| Swiftling | Low | Light | 0 | 100 ⭐ |
-| Dashfire | Medium | Moderate | 1 | 200 ⭐ |
-| Stormblade | High | Strong | 2 | 300 ⭐ |
-
-### Category 2: Mid Cruisers (Balanced)
-| Car | Speed | Strength | Dashes | Cost |
-|-----|-------|----------|--------|------|
-| Roadrunner | Medium | Moderate | 2 | 400 ⭐ |
-| Ironstride | High | Strong | 3 | 500 ⭐ |
-| Thunderclaw | Very High | Very Strong | 4 | 600 ⭐ |
-
-### Category 3: Heavy Beasts (Large & Powerful)
-| Car | Speed | Strength | Dashes | Cost |
-|-----|-------|----------|--------|------|
-| Bouldercrush | High | Strong | 4 | 700 ⭐ |
-| Titanwheel | Very High | Very Strong | 5 | 800 ⭐ |
-| Juggernaut | Extreme | Maximum | 6 | 1000 ⭐ |
-
----
-
-## Car Analogy & Progression
+## 🚗 Available Cars & Progression
 
 ### Tier System
 The game uses a clear progression system:
@@ -98,17 +73,6 @@ The game uses a clear progression system:
 | Yellow | 100 ⭐ |
 | Purple | 150 ⭐ |
 | Orange | 200 ⭐ |
-
----
-
-## Features
-
-- 🏎️ **3D Racing** - Immersive Three.js graphics
-- 🤖 **AI Opponent** - Smart racing AI
-- 🗺️ **Mini-map** - Always know your position
-- 💨 **Wheel Animation** - Realistic car movement
-- ✨ **Trail Effects** - Visual feedback while racing
-- 💾 **Auto-Save** - Progress saved automatically
 
 ---
 

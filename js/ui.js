@@ -6,9 +6,29 @@ function showScreen(screenId) {
 
 function showMainMenu() {
     loadProgress(); // Reload progress from localStorage
+    loadLeaderboard(); // Reload leaderboard
     updateStarDisplay();
+    updateLeaderboardDisplay();
     currentState = GameState.MENU;
     showScreen('main-menu');
+}
+
+function updateLeaderboardDisplay() {
+    const leaderboardList = document.getElementById('leaderboard-list');
+    if (!leaderboardList) return;
+    
+    let html = '';
+    leaderboard.forEach((entry, index) => {
+        const isRaayan = entry.name === "Raayan";
+        html += `<div class="leaderboard-entry ${isRaayan ? 'top-player' : ''}">
+            <span class="rank">#${index + 1}</span>
+            <span class="name">${entry.name}</span>
+            <span class="score">⭐${entry.stars}</span>
+            <span class="time">${entry.time}s</span>
+            <span class="car">${entry.car}</span>
+        </div>`;
+    });
+    leaderboardList.innerHTML = html;
 }
 
 function showGarage() {
@@ -238,13 +258,24 @@ function endGame(playerWon) {
     
     const winnerText = document.getElementById('winner-text');
     const resultStats = document.getElementById('result-stats');
+    const leaderboardResult = document.getElementById('leaderboard-result');
     
     if (playerWon) {
         winnerText.textContent = 'YOU WIN!';
         winnerText.className = 'winner-text win';
+        
+        // Check leaderboard
+        const position = checkLeaderboard(starsEarned, Math.floor(gameTime), playerProgress.selectedCar);
+        if (position > 0 && leaderboardResult) {
+            leaderboardResult.textContent = `NEW LEADERBOARD RECORD! Ranked #${position}`;
+            leaderboardResult.className = 'leaderboard-result new-record';
+        } else if (leaderboardResult) {
+            leaderboardResult.textContent = '';
+        }
     } else {
         winnerText.textContent = 'AI WINS!';
         winnerText.className = 'winner-text lose';
+        if (leaderboardResult) leaderboardResult.textContent = '';
     }
     
     const minutes = Math.floor(gameTime / 60);

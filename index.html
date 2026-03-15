@@ -17,6 +17,10 @@
             <button class="menu-btn secondary" onclick="showGarage()">GARAGE</button>
             <button class="menu-btn" onclick="showSettings()">SETTINGS</button>
             <button class="menu-btn quit" onclick="quitGame()">QUIT</button>
+            <div class="leaderboard-section">
+                <h3>🏆 LEADERBOARD</h3>
+                <div id="leaderboard-list" class="leaderboard-list"></div>
+            </div>
         </div>
         
         <!-- Garage Screen -->
@@ -143,6 +147,7 @@
         <div id="game-over-screen" class="screen hidden">
             <h1 class="winner-text" id="winner-text">YOU WIN!</h1>
             <p class="result-stats" id="result-stats">Stars: 20 | Time: 2:30</p>
+            <p class="leaderboard-result" id="leaderboard-result"></p>
             <div class="star-earned">Stars Earned: <span class="star-currency">0</span> ⭐</div>
             <button class="menu-btn secondary" onclick="restartGame()">PLAY AGAIN</button>
             <button class="menu-btn" onclick="quitToMenu()">MAIN MENU</button>

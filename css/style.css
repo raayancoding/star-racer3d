@@ -857,3 +857,92 @@ canvas {
     border-radius: 3px;
     overflow: hidden;
 }
+
+/* Leaderboard Styles */
+.leaderboard-section {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.leaderboard-section h3 {
+    color: #ffd166;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(255, 209, 102, 0.5);
+}
+
+.leaderboard-list {
+    background: rgba(10, 10, 20, 0.8);
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    max-height: 250px;
+    overflow-y: auto;
+    width: 320px;
+}
+
+.leaderboard-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    margin: 4px 0;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    font-size: 0.75rem;
+    gap: 5px;
+}
+
+.leaderboard-entry.top-player {
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.2), rgba(255, 100, 0, 0.2));
+    border: 1px solid gold;
+}
+
+.leaderboard-entry .rank {
+    color: #7ec8e3;
+    font-weight: 700;
+    width: 25px;
+}
+
+.leaderboard-entry .name {
+    color: #fff;
+    flex: 1;
+    text-align: left;
+}
+
+.leaderboard-entry .score {
+    color: #ffd166;
+    width: 50px;
+}
+
+.leaderboard-entry .time {
+    color: #06d6a0;
+    width: 40px;
+}
+
+.leaderboard-entry .car {
+    color: #8338ec;
+    width: 80px;
+    text-align: right;
+    font-size: 0.65rem;
+}
+
+.leaderboard-result {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 10px 0;
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+.leaderboard-result.new-record {
+    color: #ffd166;
+    background: rgba(255, 215, 0, 0.2);
+    border: 1px solid #ffd166;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}

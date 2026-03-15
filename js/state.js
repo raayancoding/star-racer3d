@@ -7,6 +7,53 @@ let settings = {
     difficulty: 'medium'
 };
 
+// Leaderboard - Raayan is top with impossible record (needs Juggernaut + perfect game)
+const defaultLeaderboard = [
+    { name: "Raayan", stars: 150, time: 25, car: "Juggernaut" }, // Almost impossible - needs perfect game
+    { name: "SpeedKing", stars: 145, time: 32, car: "Juggernaut" },
+    { name: "StarHunter", stars: 140, time: 35, car: "Titanwheel" },
+    { name: "TurboRacer", stars: 130, time: 38, car: "Titanwheel" },
+    { name: "Lightning", stars: 120, time: 42, car: "Thunderclaw" },
+    { name: "Blaze", stars: 110, time: 45, car: "Thunderclaw" },
+    { name: "Storm", stars: 100, time: 50, car: "Ironstride" },
+    { name: "Flash", stars: 90, time: 55, car: "Ironstride" },
+    { name: "Bolt", stars: 80, time: 60, car: "Roadrunner" },
+    { name: "Swift", stars: 70, time: 65, car: "Stormblade" }
+];
+
+let leaderboard = [];
+
+// Load leaderboard from localStorage
+function loadLeaderboard() {
+    const saved = localStorage.getItem('starRacerLeaderboard');
+    if (saved) {
+        leaderboard = JSON.parse(saved);
+    } else {
+        leaderboard = [...defaultLeaderboard];
+        saveLeaderboard();
+    }
+}
+
+// Save leaderboard to localStorage
+function saveLeaderboard() {
+    localStorage.setItem('starRacerLeaderboard', JSON.stringify(leaderboard));
+}
+
+// Check if player made leaderboard and update
+function checkLeaderboard(stars, time, carId) {
+    const carName = carDatabase[carId] ? carDatabase[carId].name : carId;
+    
+    for (let i = 0; i < leaderboard.length; i++) {
+        if (stars > leaderboard[i].stars || (stars === leaderboard[i].stars && time < leaderboard[i].time)) {
+            leaderboard.splice(i, 0, { name: "Raayan", stars: stars, time: time, car: carName });
+            leaderboard = leaderboard.slice(0, 10);
+            saveLeaderboard();
+            return i + 1; // Return position (1-indexed)
+        }
+    }
+    return -1; // Not on leaderboard
+}
+
 // Player progress (saved to localStorage)
 let playerProgress = {
     stars: 0, // Currency
@@ -127,3 +174,4 @@ function setGaragePreviewColor(colorId) {
 
 // Initialize progress
 loadProgress();
+loadLeaderboard();
