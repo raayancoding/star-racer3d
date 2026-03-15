@@ -9,14 +9,16 @@ function initWorldArrays() {
     buildings = [];
     
     scene.children.forEach(child => {
-        if (child.userData && child.userData.type === 'roadMarking') {
-            roadMarkings.push(child);
-        }
-        if (child.userData && child.userData.type === 'barrier') {
-            barriers.push(child);
-        }
-        if (child.userData && child.userData.type === 'building') {
-            buildings.push(child);
+        if (child.userData) {
+            if (child.userData.type === 'roadMarking') {
+                roadMarkings.push(child);
+            }
+            if (child.userData.type === 'barrier') {
+                barriers.push(child);
+            }
+            if (child.userData.type === 'building') {
+                buildings.push(child);
+            }
         }
         if (child.geometry && child.geometry.type === 'PlaneGeometry' && child.geometry.parameters.width > 1) {
             window.road = child;
@@ -98,6 +100,23 @@ function updateGame(delta) {
         building.position.z = ((relativeZ % 450) + playerCar3D.position.z - 200);
         if (building.position.z > playerCar3D.position.z + 50) {
             building.position.z -= 450;
+        }
+    });
+    
+    // Move decorations (lights, banners, pedestrians, animals)
+    decorations.forEach(dec => {
+        const relativeZ = dec.userData.originalZ + worldOffset;
+        dec.position.z = ((relativeZ % 375) + playerCar3D.position.z - 200);
+        if (dec.position.z > playerCar3D.position.z + 50) {
+            dec.position.z -= 375;
+        }
+        
+        // Animate pedestrians and animals
+        if (dec.userData.type === 'pedestrian' || dec.userData.type === 'animal') {
+            const animSpeed = gameTime * 10 + dec.userData.animOffset;
+            dec.position.y = Math.abs(Math.sin(animSpeed)) * 0.3;
+            // Slight side to side movement
+            dec.position.x += Math.sin(animSpeed * 0.5) * 0.01 * dec.userData.direction;
         }
     });
     

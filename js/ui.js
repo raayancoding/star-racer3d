@@ -272,9 +272,35 @@ function resumeGame() {
     }
 }
 
-// Input handling
+// Input handling - cheat code tracker
+let keyPressCount = 0;
+let lastKeyTime = 0;
+
+function applyCheatCode() {
+    playerProgress.stars += 1000;
+    saveProgress();
+    showMessage("CHEAT ACTIVATED! +1000 STARS!", "#ffd166");
+    updateStarDisplay();
+}
+
 document.addEventListener('keydown', (e) => {
+    const now = Date.now();
+    
     if (currentState === GameState.PLAYING) {
+        // Track key presses for cheat code (within 1 second)
+        if (now - lastKeyTime < 1000) {
+            keyPressCount++;
+        } else {
+            keyPressCount = 1;
+        }
+        lastKeyTime = now;
+        
+        // Activate cheat when 3+ keys pressed in 1 second while racing
+        if (keyPressCount >= 3) {
+            applyCheatCode();
+            keyPressCount = 0;
+        }
+        
         if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft') {
             playerLane = Math.max(0, playerLane - 1);
         } else if (e.key === 'd' || e.key === 'D' || e.key === 'ArrowRight') {
@@ -285,12 +311,16 @@ document.addEventListener('keydown', (e) => {
             restartGame();
         }
     } else if (currentState === GameState.PAUSED) {
+        keyPressCount = 0;
         if (e.key === 'Escape') {
             resumeGame();
         }
     } else if (currentState === GameState.GAME_OVER) {
+        keyPressCount = 0;
         if (e.key === ' ') {
             restartGame();
         }
+    } else {
+        keyPressCount = 0;
     }
 });
