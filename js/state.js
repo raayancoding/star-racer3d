@@ -51,6 +51,10 @@ function loadProgress() {
     if (!playerProgress.ownedColors) playerProgress.ownedColors = ['red'];
     if (!playerProgress.selectedCar) playerProgress.selectedCar = 'swiftling';
     if (!playerProgress.selectedColor) playerProgress.selectedColor = 'red';
+    
+    // Initialize WIN_STARS and carBaseSpeed based on selected car
+    window.WIN_STARS = carDatabase[playerProgress.selectedCar].winStars;
+    window.carBaseSpeed = carDatabase[playerProgress.selectedCar].speed;
 }
 
 // Save progress to localStorage
@@ -98,6 +102,8 @@ function buyColor(colorId) {
 function selectCar(carId) {
     if (!ownsCar(carId)) return false;
     playerProgress.selectedCar = carId;
+    window.WIN_STARS = carDatabase[carId].winStars;
+    window.carBaseSpeed = carDatabase[carId].speed;
     saveProgress();
     return true;
 }

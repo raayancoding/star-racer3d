@@ -149,21 +149,80 @@ canvas {
     color: #06d6a0;
 }
 
+.speed-num {
+    font-size: 0.7rem;
+    color: #ffd166;
+    margin-top: 4px;
+}
+
+.speed-level {
+    font-size: 0.6rem;
+    color: #ef476f;
+    margin-left: 5px;
+}
+
+#speed-warning {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    font-weight: 900;
+    color: #ff006e;
+    text-shadow: 0 0 30px #ff006e;
+    animation: speedPulse 0.5s ease-in-out infinite;
+    display: none;
+    z-index: 150;
+    pointer-events: none;
+}
+
+@keyframes speedPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+}
+
+/* Mobile Controls */
+#mobile-controls {
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.mobile-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(0, 212, 255, 0.3);
+    border: 3px solid rgba(0, 212, 255, 0.6);
+    color: #fff;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.mobile-btn:active {
+    background: rgba(0, 212, 255, 0.6);
+    transform: scale(0.95);
+}
+}
+
 .hud-value.ai {
     color: #ff006e;
 }
 
 #timer {
     color: #ffd166;
-}
-
-#speed-bar {
-    width: 150px;
-    height: 8px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 4px;
-    margin-top: 8px;
-    overflow: hidden;
 }
 
 #game-over-screen {
@@ -763,7 +822,7 @@ canvas {
     width: 100%;
     padding: 10px 20px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     pointer-events: none;
     z-index: 100;
     background: linear-gradient(to top, rgba(10,10,20,0.9), transparent);
@@ -773,7 +832,7 @@ canvas {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 15px;
+    padding: 8px 20px;
     background: rgba(10, 10, 20, 0.7);
     border-radius: 8px;
     border: 1px solid rgba(0, 212, 255, 0.3);
@@ -789,22 +848,6 @@ canvas {
     font-size: 0.9rem;
     font-weight: 700;
     color: #ff9f1c;
-}
-
-.speed-bar {
-    width: 80px;
-    height: 6px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 3px;
-    overflow: hidden;
-}
-
-#speed-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #06d6a0, #ffd166, #ef476f);
-    border-radius: 3px;
-    transition: width 0.1s ease;
-    width: 0%;
 }
 
 .ai-timer-mini {

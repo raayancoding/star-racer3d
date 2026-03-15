@@ -288,7 +288,7 @@ function spawnStar() {
     const star = new THREE.Mesh(starGeometry, starMaterial);
     const lane = Math.floor(Math.random() * 3);
     const spawnZ = playerCar3D ? playerCar3D.position.z - 150 : -150;
-    star.position.set(lanePositions[lane], 3, spawnZ);
+    star.position.set(lanePositions[lane], 1.8, spawnZ);
     star.rotation.y = Math.random() * Math.PI;
     star.userData = { lane: lane, type: 'star' };
     
@@ -321,7 +321,7 @@ function spawnObstacle() {
                 emissiveIntensity: 0.2
             });
             obstacle = new THREE.Mesh(new THREE.BoxGeometry(4, 4, 4), boxMaterial);
-            obstacle.position.y = 2;
+            obstacle.position.y = 1.2;
             break;
             
         case 'barrier':
@@ -332,7 +332,7 @@ function spawnObstacle() {
                 emissiveIntensity: 0.3
             });
             obstacle = new THREE.Mesh(new THREE.BoxGeometry(6, 2, 1), barrierMaterial);
-            obstacle.position.y = 1;
+            obstacle.position.y = 0.5;
             break;
             
         case 'cone':
@@ -343,7 +343,7 @@ function spawnObstacle() {
                 emissiveIntensity: 0.3
             });
             obstacle = new THREE.Mesh(new THREE.ConeGeometry(1.2, 3.5, 8), coneMaterial);
-            obstacle.position.y = 1.75;
+            obstacle.position.y = 0.9;
             break;
             
         case 'spike':
@@ -353,7 +353,7 @@ function spawnObstacle() {
                 roughness: 0.2
             });
             obstacle = new THREE.Mesh(new THREE.ConeGeometry(1.5, 2, 4), spikeMaterial);
-            obstacle.position.y = 1;
+            obstacle.position.y = 0.5;
             break;
     }
     

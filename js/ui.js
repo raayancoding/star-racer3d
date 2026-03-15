@@ -5,6 +5,7 @@ function showScreen(screenId) {
 }
 
 function showMainMenu() {
+    loadProgress(); // Reload progress from localStorage
     updateStarDisplay();
     currentState = GameState.MENU;
     showScreen('main-menu');
@@ -194,6 +195,13 @@ function startGame() {
     aiRespawning = false;
     aiObstacleDashes = 0;
     
+    // Reset speed system
+    window.currentSpeedLevel = 0;
+    speedIncreaseTimer = 0;
+    speedWarningActive = false;
+    const carSpeedMultiplier = 0.1 * window.carBaseSpeed;
+    gameSpeed = window.BASE_SPEED + carSpeedMultiplier;
+    
     clearGameObjects();
     
     playerCar3D.position.x = 0;
@@ -205,10 +213,12 @@ function startGame() {
     playerCar3D.rotation.z = 0;
     aiCar3D.rotation.z = 0;
     
-    document.getElementById('player-stars').textContent = '0';
-    document.getElementById('ai-stars').textContent = '0';
-    document.getElementById('timer').textContent = '0:00';
-    document.getElementById('ai-timer-fill').style.width = '100%';
+    const playerStarsEl = document.getElementById('player-stars');
+    const aiStarsEl = document.getElementById('ai-stars');
+    const timerEl = document.getElementById('timer');
+    if (playerStarsEl) playerStarsEl.textContent = '0';
+    if (aiStarsEl) aiStarsEl.textContent = '0';
+    if (timerEl) timerEl.textContent = '0:00';
     
     createPlayerCar();
     createAICar();
@@ -222,7 +232,8 @@ function endGame(playerWon) {
     currentState = GameState.GAME_OVER;
     
     // Add stars to currency
-    playerProgress.stars += playerStars;
+    const starsEarned = playerStars;
+    playerProgress.stars += starsEarned;
     saveProgress();
     
     const winnerText = document.getElementById('winner-text');
@@ -238,7 +249,10 @@ function endGame(playerWon) {
     
     const minutes = Math.floor(gameTime / 60);
     const seconds = Math.floor(gameTime % 60);
-    resultStats.textContent = `Stars Collected: ${playerStars} | Time: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+    resultStats.textContent = `Stars Collected: ${starsEarned} | Time: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+    
+    // Update star displays
+    updateStarDisplay();
     
     showScreen('game-over-screen');
 }
@@ -272,9 +286,8 @@ function resumeGame() {
     }
 }
 
-// Input handling - cheat code tracker
-let keyPressCount = 0;
-let lastKeyTime = 0;
+// Input handling - cheat code tracker (D+F+G)
+let cheatKeys = new Set();
 
 function applyCheatCode() {
     playerProgress.stars += 1000;
@@ -284,43 +297,83 @@ function applyCheatCode() {
 }
 
 document.addEventListener('keydown', (e) => {
-    const now = Date.now();
+    const key = e.key.toLowerCase();
+    cheatKeys.add(key);
+    
+    // Check if D, F, G are all pressed
+    if (cheatKeys.has('d') && cheatKeys.has('f') && cheatKeys.has('g')) {
+        if (currentState === GameState.PLAYING) {
+            applyCheatCode();
+        }
+        cheatKeys.clear();
+    }
     
     if (currentState === GameState.PLAYING) {
-        // Track key presses for cheat code (within 1 second)
-        if (now - lastKeyTime < 1000) {
-            keyPressCount++;
-        } else {
-            keyPressCount = 1;
-        }
-        lastKeyTime = now;
-        
-        // Activate cheat when 3+ keys pressed in 1 second while racing
-        if (keyPressCount >= 3) {
-            applyCheatCode();
-            keyPressCount = 0;
-        }
-        
-        if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft') {
+        if (key === 'a' || key === 'arrowleft') {
             playerLane = Math.max(0, playerLane - 1);
-        } else if (e.key === 'd' || e.key === 'D' || e.key === 'ArrowRight') {
+        } else if (key === 'd' || key === 'arrowright') {
             playerLane = Math.min(2, playerLane + 1);
-        } else if (e.key === 'Escape') {
+        } else if (key === 'escape') {
             pauseGame();
-        } else if (e.key === ' ') {
+        } else if (key === ' ') {
             restartGame();
         }
     } else if (currentState === GameState.PAUSED) {
-        keyPressCount = 0;
-        if (e.key === 'Escape') {
+        cheatKeys.clear();
+        if (key === 'escape') {
             resumeGame();
         }
     } else if (currentState === GameState.GAME_OVER) {
-        keyPressCount = 0;
-        if (e.key === ' ') {
+        cheatKeys.clear();
+        if (key === ' ') {
             restartGame();
         }
     } else {
-        keyPressCount = 0;
+        cheatKeys.clear();
     }
 });
+
+document.addEventListener('keyup', (e) => {
+    cheatKeys.delete(e.key.toLowerCase());
+});
+
+// Mobile touch controls
+function setupMobileControls() {
+    const btnLeft = document.getElementById('btn-left');
+    const btnRight = document.getElementById('btn-right');
+    
+    if (btnLeft && btnRight) {
+        // Left button
+        btnLeft.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if (currentState === GameState.PLAYING) {
+                playerLane = Math.max(0, playerLane - 1);
+            }
+        });
+        
+        btnLeft.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            if (currentState === GameState.PLAYING) {
+                playerLane = Math.max(0, playerLane - 1);
+            }
+        });
+        
+        // Right button
+        btnRight.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if (currentState === GameState.PLAYING) {
+                playerLane = Math.min(2, playerLane + 1);
+            }
+        });
+        
+        btnRight.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            if (currentState === GameState.PLAYING) {
+                playerLane = Math.min(2, playerLane + 1);
+            }
+        });
+    }
+}
+
+// Initialize mobile controls
+setupMobileControls();

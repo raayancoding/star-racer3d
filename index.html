@@ -85,10 +85,14 @@
         
         <!-- Game Screen -->
         <div id="game-screen" class="screen hidden">
+            <!-- Speed warning overlay -->
+            <div id="speed-warning">SPEED UP!</div>
+            
             <div id="hud">
                 <div class="hud-panel">
                     <div class="hud-label">YOU</div>
                     <div class="hud-value player" id="player-stars">0</div>
+                    <div class="speed-num"><span id="current-speed">50</span> km/h <span class="speed-level">L<span id="speed-level">0</span></span></div>
                 </div>
                 <div class="hud-panel">
                     <div class="hud-label">TIME</div>
@@ -115,17 +119,15 @@
             <!-- Bottom info bar -->
             <div id="bottom-info">
                 <div class="info-item">
-                    <span class="info-label">SPEED</span>
-                    <div class="speed-bar"><div id="speed-fill"></div></div>
-                </div>
-                <div class="info-item">
                     <span class="info-label">DASHES</span>
                     <span id="dash-count">0/0</span>
                 </div>
-                <div class="info-item">
-                    <span class="info-label">AI TIMER</span>
-                    <div class="ai-timer-mini"><div class="ai-timer-fill" id="ai-timer-fill"></div></div>
-                </div>
+            </div>
+            
+            <!-- Mobile Controls -->
+            <div id="mobile-controls">
+                <button id="btn-left" class="mobile-btn">◀</button>
+                <button id="btn-right" class="mobile-btn">▶</button>
             </div>
             
             <div id="pause-overlay" class="hidden">

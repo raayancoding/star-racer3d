@@ -41,20 +41,22 @@ function updateAI() {
     const targetTilt = (lanePositions[aiLane] - aiCar3D.position.x) * 0.05;
     aiCar3D.rotation.z = -targetTilt;
     
-    stars.forEach((star, index) => {
+    for (let i = stars.length - 1; i >= 0; i--) {
+        const star = stars[i];
         if (Math.abs(star.position.z - aiCar3D.position.z) < 4 && 
             Math.abs(star.position.x - aiCar3D.position.x) < 4) {
             scene.remove(star);
-            stars.splice(index, 1);
+            stars.splice(i, 1);
             aiStars++;
             aiLastStarTime = gameTime;
             document.getElementById('ai-stars').textContent = aiStars;
             
-            if (aiStars >= WIN_STARS) {
+            if (aiStars >= window.WIN_STARS) {
                 endGame(false);
+                return;
             }
         }
-    });
+    }
     
     obstacles.forEach((obs, index) => {
         if (Math.abs(obs.position.z - aiCar3D.position.z) < 5 && 
@@ -71,8 +73,6 @@ function updateAI() {
     });
     
     const timeSinceLastStar = gameTime - aiLastStarTime;
-    const timerPercent = Math.max(0, (10 - timeSinceLastStar) / 10 * 100);
-    document.getElementById('ai-timer-fill').style.width = timerPercent + '%';
     
     if (timeSinceLastStar >= 10) {
         crashAI();
@@ -82,26 +82,29 @@ function updateAI() {
 function checkCollisions() {
     if (playerRespawning) return;
     
-    stars.forEach((star, index) => {
+    for (let i = stars.length - 1; i >= 0; i--) {
+        const star = stars[i];
         if (Math.abs(star.position.z - playerCar3D.position.z) < 4 && 
             Math.abs(star.position.x - playerCar3D.position.x) < 4) {
             scene.remove(star);
-            stars.splice(index, 1);
+            stars.splice(i, 1);
             playerStars++;
             document.getElementById('player-stars').textContent = playerStars;
             
-            if (playerStars >= WIN_STARS) {
+            if (playerStars >= window.WIN_STARS) {
                 endGame(true);
+                return;
             }
         }
-    });
+    }
     
-    obstacles.forEach((obs, index) => {
+    for (let i = obstacles.length - 1; i >= 0; i--) {
+        const obs = obstacles[i];
         if (Math.abs(obs.position.z - playerCar3D.position.z) < 5 && 
             Math.abs(obs.position.x - playerCar3D.position.x) < 4) {
             scene.remove(obs);
-            obstacles.splice(index, 1);
+            obstacles.splice(i, 1);
             crashPlayer();
         }
-    });
+    }
 }

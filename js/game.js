@@ -3,6 +3,47 @@ let roadMarkings = [];
 let barriers = [];
 let buildings = [];
 
+// Speed increase system - global
+window.BASE_SPEED = 0.5;
+window.currentSpeedLevel = 0;
+let speedIncreaseTimer = 0;
+let speedWarningActive = false;
+const SPEED_INCREASE_INTERVAL = 10; // seconds
+const MAX_SPEED_LEVEL = 10;
+
+function updateSpeedSystem(delta) {
+    if (!gameRunning) return;
+    
+    speedIncreaseTimer += delta;
+    
+    const speedLevelDisplay = document.getElementById('speed-level');
+    const speedWarning = document.getElementById('speed-warning');
+    
+    // Show warning 2 seconds before speed increase
+    if (speedIncreaseTimer >= SPEED_INCREASE_INTERVAL - 2 && !speedWarningActive && window.currentSpeedLevel < MAX_SPEED_LEVEL) {
+        speedWarningActive = true;
+        if (speedWarning) speedWarning.style.display = 'block';
+    }
+    
+    // Increase speed
+    if (speedIncreaseTimer >= SPEED_INCREASE_INTERVAL) {
+        if (window.currentSpeedLevel < MAX_SPEED_LEVEL) {
+            window.currentSpeedLevel++;
+            // Speed increases based on car's base speed multiplier
+            const carSpeedMultiplier = 0.1 * window.carBaseSpeed;
+            gameSpeed = window.BASE_SPEED + (window.currentSpeedLevel * carSpeedMultiplier);
+        }
+        speedIncreaseTimer = 0;
+        speedWarningActive = false;
+        if (speedWarning) speedWarning.style.display = 'none';
+    }
+    
+    // Update level display
+    if (speedLevelDisplay) {
+        speedLevelDisplay.textContent = window.currentSpeedLevel;
+    }
+}
+
 function initWorldArrays() {
     roadMarkings = [];
     barriers = [];
@@ -29,12 +70,15 @@ function initWorldArrays() {
 function updateGame(delta) {
     if (!gameRunning) return;
     
+    // Update speed system
+    updateSpeedSystem(delta);
+    
     gameTime += delta;
     
     const minutes = Math.floor(gameTime / 60);
     const seconds = Math.floor(gameTime % 60);
-    document.getElementById('timer').textContent = 
-        `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    const timerEl = document.getElementById('timer');
+    if (timerEl) timerEl.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
     
     const diff = difficultySettings[settings.difficulty];
     
@@ -49,9 +93,11 @@ function updateGame(delta) {
     const speed = gameSpeed * 60 * delta;
     worldOffset += speed;
     
-    // Update speed display
-    const speedPercent = Math.min(100, (speed / 0.5) * 100);
-    document.getElementById('speed-fill').style.width = speedPercent + '%';
+    // Update speed display - base speed + 5 km/h per level
+    const baseDisplaySpeed = 40 + (window.carBaseSpeed * 10); // 50, 60, 70, 80, 90
+    const displaySpeed = Math.floor(baseDisplaySpeed + (window.currentSpeedLevel * 5));
+    const speedDisplay = document.getElementById('current-speed');
+    if (speedDisplay) speedDisplay.textContent = displaySpeed;
     
     stars.forEach((star, index) => {
         star.position.z += speed;
@@ -73,19 +119,24 @@ function updateGame(delta) {
         }
     });
     
-    // Move road markings
+    // Move road markings - infinite scroll
+    const playerZ = playerCar3D.position.z;
     roadMarkings.forEach(marking => {
-        marking.position.z += speed;
-        if (marking.position.z > 50) {
+        if (marking.position.z > playerZ + 30) {
             marking.position.z -= 500;
+        }
+        if (marking.position.z < playerZ - 200) {
+            marking.position.z += 500;
         }
     });
     
-    // Move barriers
+    // Move barriers - infinite scroll
     barriers.forEach(barrier => {
-        barrier.position.z += speed;
-        if (barrier.position.z > 50) {
+        if (barrier.position.z > playerZ + 30) {
             barrier.position.z -= 500;
+        }
+        if (barrier.position.z < playerZ - 200) {
+            barrier.position.z += 500;
         }
     });
     
@@ -94,21 +145,23 @@ function updateGame(delta) {
         window.road.position.z = playerCar3D.position.z - 200;
     }
     
-    // Move buildings with player
+    // Move buildings with player - infinite scroll
     buildings.forEach(building => {
-        const relativeZ = building.userData.originalZ + worldOffset;
-        building.position.z = ((relativeZ % 450) + playerCar3D.position.z - 200);
-        if (building.position.z > playerCar3D.position.z + 50) {
+        if (building.position.z > playerZ + 50) {
             building.position.z -= 450;
+        }
+        if (building.position.z < playerZ - 200) {
+            building.position.z += 450;
         }
     });
     
-    // Move decorations (lights, banners, pedestrians, animals)
+    // Move decorations - infinite scroll
     decorations.forEach(dec => {
-        const relativeZ = dec.userData.originalZ + worldOffset;
-        dec.position.z = ((relativeZ % 375) + playerCar3D.position.z - 200);
-        if (dec.position.z > playerCar3D.position.z + 50) {
+        if (dec.position.z > playerZ + 50) {
             dec.position.z -= 375;
+        }
+        if (dec.position.z < playerZ - 200) {
+            dec.position.z += 375;
         }
         
         // Animate pedestrians and animals
@@ -129,8 +182,9 @@ function updateGame(delta) {
     }
     
     // Camera follows player
-    camera.position.z = playerCar3D.position.z + 35;
-    camera.lookAt(playerCar3D.position.x, 0, playerCar3D.position.z - 20);
+    camera.position.z = playerCar3D.position.z + 25;
+    camera.position.y = 12;
+    camera.lookAt(playerCar3D.position.x, 2, playerCar3D.position.z - 15);
     
     rotateWheels();
     updateTrailParticles(delta);

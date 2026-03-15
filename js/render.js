@@ -4,11 +4,11 @@ let scene, camera, renderer;
 // Initialize Three.js
 function initThreeJS() {
     scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x0a0a0f, 50, 150);
+    scene.fog = new THREE.Fog(0x0a0a0f, 30, 120);
     
     camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.set(0, 25, 35);
-    camera.lookAt(0, 0, -20);
+    camera.position.set(0, 12, 25);
+    camera.lookAt(0, 2, -15);
     
     renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
