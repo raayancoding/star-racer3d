@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Racer 3D</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen">
+            <h1 class="title">STAR RACER</h1>
+            <p class="subtitle">COLLECT STARS • DODGE OBSTACLES • WIN THE RACE</p>
+            <div class="star-display">STARS: <span class="star-currency">0</span> ⭐</div>
+            <button class="menu-btn" onclick="startGame()">START GAME</button>
+            <button class="menu-btn secondary" onclick="showGarage()">GARAGE</button>
+            <button class="menu-btn" onclick="showSettings()">SETTINGS</button>
+            <button class="menu-btn quit" onclick="quitGame()">QUIT</button>
+        </div>
+        
+        <!-- Garage Screen -->
+        <div id="garage-screen" class="screen hidden">
+            <button class="back-btn" onclick="quitToMenu()">← BACK</button>
+            <h1 class="title" style="font-size: 2rem;">GARAGE</h1>
+            <div class="star-display">YOUR STARS: <span class="star-currency">0</span> ⭐</div>
+            
+            <div class="garage-layout">
+                <!-- Car Preview -->
+                <div class="preview-section">
+                    <div id="car-preview-container" class="car-preview-container"></div>
+                    <p class="preview-hint">Click car/color to preview</p>
+                </div>
+                
+                <!-- Items -->
+                <div class="garage-items">
+                    <div class="garage-section">
+                        <h2>CARS</h2>
+                        <div id="car-grid" class="garage-grid"></div>
+                    </div>
+                    <div class="garage-section">
+                        <h2>COLORS</h2>
+                        <div id="color-grid" class="color-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen hidden">
+            <button class="back-btn" onclick="showMainMenu()">← BACK</button>
+            <div class="settings-content">
+                <h1 class="title" style="font-size: 2rem; margin-bottom: 20px;">SETTINGS</h1>
+                
+                <div class="setting-row">
+                    <span class="setting-label">Music</span>
+                    <button class="toggle-btn active" id="music-toggle" onclick="toggleSetting('music')"></button>
+                </div>
+                
+                <div class="setting-row">
+                    <span class="setting-label">Sound Effects</span>
+                    <button class="toggle-btn active" id="sfx-toggle" onclick="toggleSetting('sfx')"></button>
+                </div>
+                
+                <div class="setting-row">
+                    <span class="setting-label">Difficulty</span>
+                    <div class="difficulty-btns">
+                        <button class="diff-btn" onclick="setDifficulty('easy', this)">EASY</button>
+                        <button class="diff-btn selected" onclick="setDifficulty('medium', this)">MEDIUM</button>
+                        <button class="diff-btn" onclick="setDifficulty('hard', this)">HARD</button>
+                    </div>
+                </div>
+                
+                <div class="controls-info">
+                    <h3>CONTROLS</h3>
+                    <p>
+                        A / ← : Move Left<br>
+                        D / → : Move Right<br>
+                        SPACE : Restart<br>
+                        ESC : Pause
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div id="hud">
+                <div class="hud-panel">
+                    <div class="hud-label">YOU</div>
+                    <div class="hud-value player" id="player-stars">0</div>
+                </div>
+                <div class="hud-panel">
+                    <div class="hud-label">TIME</div>
+                    <div class="hud-value" id="timer">0:00</div>
+                </div>
+                <div class="hud-panel">
+                    <div class="hud-label">AI</div>
+                    <div class="hud-value ai" id="ai-stars">0</div>
+                </div>
+                <div class="hud-panel">
+                    <div class="hud-label">RACE POSITION</div>
+                    <div id="minimap">
+                        <div class="minimap-track">
+                            <div class="minimap-lane left"></div>
+                            <div class="minimap-lane center"></div>
+                            <div class="minimap-lane right"></div>
+                            <div id="minimap-player" class="minimap-dot player"></div>
+                            <div id="minimap-ai" class="minimap-dot ai"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom info bar -->
+            <div id="bottom-info">
+                <div class="info-item">
+                    <span class="info-label">SPEED</span>
+                    <div class="speed-bar"><div id="speed-fill"></div></div>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">DASHES</span>
+                    <span id="dash-count">0/0</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">AI TIMER</span>
+                    <div class="ai-timer-mini"><div class="ai-timer-fill" id="ai-timer-fill"></div></div>
+                </div>
+            </div>
+            
+            <div id="pause-overlay" class="hidden">
+                <div class="pause-menu">
+                    <h2>PAUSED</h2>
+                    <button class="menu-btn secondary" onclick="resumeGame()">RESUME</button>
+                    <button class="menu-btn" onclick="quitToMenu()">QUIT TO MENU</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="screen hidden">
+            <h1 class="winner-text" id="winner-text">YOU WIN!</h1>
+            <p class="result-stats" id="result-stats">Stars: 20 | Time: 2:30</p>
+            <div class="star-earned">Stars Earned: <span class="star-currency">0</span> ⭐</div>
+            <button class="menu-btn secondary" onclick="restartGame()">PLAY AGAIN</button>
+            <button class="menu-btn" onclick="quitToMenu()">MAIN MENU</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/constants.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/world.js"></script>
+    <script src="js/cars.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
